@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Платформы международного рекрутинга студентов</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #185FA5; --blue-light: #E6F1FB; --blue-mid: #378ADD;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+    --coral: #993C1D; --coral-light: #FAECE7; --coral-mid: #D85A30;
+    --purple: #534AB7; --purple-light: #EEEDFE; --purple-mid: #7F77DD;
+    --amber: #854F0B; --amber-light: #FAEEDA; --amber-mid: #BA7517;
+    --gray: #5F5E5A; --gray-light: #F1EFE8; --gray-mid: #888780;
+    --text: #1a1a1a; --text-sec: #555; --text-hint: #888;
+    --border: rgba(0,0,0,0.1); --bg: #fafaf9; --card-bg: #fff;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; }
+
+  /* HEADER */
+  .hero { background: #fff; border-bottom: 0.5px solid var(--border); padding: 48px 24px 40px; text-align: center; }
+  .hero-tag { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .hero h1 { font-size: 32px; font-weight: 600; color: var(--text); margin-bottom: 12px; line-height: 1.3; }
+  .hero p { font-size: 16px; color: var(--text-sec); max-width: 600px; margin: 0 auto; }
+
+  /* NAV */
+  .nav { background: #fff; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { display: flex; gap: 0; max-width: 1100px; margin: 0 auto; overflow-x: auto; }
+  .nav a { padding: 14px 20px; font-size: 13px; color: var(--text-sec); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; font-weight: 500; }
+  .nav a:hover, .nav a.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* SECTIONS */
+  .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+  .section-title { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .section-sub { color: var(--text-sec); margin-bottom: 32px; font-size: 15px; }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+  /* PLATFORM CARDS */
+  .platforms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .platform-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .platform-card.featured { border: 2px solid var(--blue-mid); }
+  .p-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .p-icon { width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .p-icon.blue { background: var(--blue-light); color: var(--blue); }
+  .p-icon.teal { background: var(--teal-light); color: var(--teal); }
+  .p-icon.coral { background: var(--coral-light); color: var(--coral); }
+  .p-icon.purple { background: var(--purple-light); color: var(--purple); }
+  .p-name { font-weight: 600; font-size: 16px; }
+  .p-type { font-size: 12px; color: var(--text-hint); }
+  .p-stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .p-stat:last-of-type { border-bottom: none; }
+  .p-stat-label { color: var(--text-sec); }
+  .p-stat-value { font-weight: 500; text-align: right; max-width: 55%; }
+
+  /* FLOW: FROM → TO */
+  .flow-section { background: #fff; }
+  .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .flow-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .flow-header { padding: 14px 18px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .flow-header.blue { background: var(--blue-light); color: var(--blue); }
+  .flow-header.teal { background: var(--teal-light); color: var(--teal); }
+  .flow-header.coral { background: var(--coral-light); color: var(--coral); }
+  .flow-header.purple { background: var(--purple-light); color: var(--purple); }
+  .flow-body { padding: 14px 18px; }
+  .flow-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-hint); margin: 12px 0 6px; }
+  .flow-label:first-child { margin-top: 0; }
+  .tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .tag.from { background: var(--gray-light); color: var(--gray); }
+  .tag.to-blue { background: var(--blue-light); color: var(--blue); }
+  .tag.to-teal { background: var(--teal-light); color: var(--teal); }
+  .tag.to-coral { background: var(--coral-light); color: var(--coral); }
+  .tag.to-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* INSTITUTIONS TABLE */
+  .inst-section { background: var(--bg); }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 0.5px solid var(--border); background: var(--card-bg); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-sec); background: var(--gray-light); border-bottom: 0.5px solid var(--border); white-space: nowrap; }
+  tbody tr { border-bottom: 0.5px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg); }
+  td { padding: 11px 16px; vertical-align: middle; }
+  td:first-child { font-weight: 500; color: var(--text); }
+  .check { display: inline-block; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; font-size: 10px; font-weight: 700; }
+  .check.yes { background: var(--teal-light); color: var(--teal); }
+  .check.no { background: var(--gray-light); color: var(--gray-mid); }
+  .check.maybe { background: var(--amber-light); color: var(--amber); }
+
+  /* OVERLAP */
+  .overlap-section { background: #fff; }
+  .overlap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+  .overlap-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+  .overlap-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .overlap-item { font-size: 12px; color: var(--text-sec); padding: 3px 0; border-bottom: 0.5px solid var(--border); }
+  .overlap-item:last-child { border-bottom: none; }
+  .overlap-note { background: var(--amber-light); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 13px; color: var(--amber); margin-top: 16px; line-height: 1.6; }
+  .overlap-note strong { color: var(--amber); }
+
+  /* PROBLEMS */
+  .problems-section { background: var(--bg); }
+  .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .problem-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .problem-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .problem-num.p1 { background: var(--coral-light); color: var(--coral); }
+  .problem-num.p2 { background: var(--amber-light); color: var(--amber); }
+  .problem-num.p3 { background: var(--blue-light); color: var(--blue); }
+  .problem-num.p4 { background: var(--purple-light); color: var(--purple); }
+  .problem-num.p5 { background: var(--teal-light); color: var(--teal); }
+  .problem-num.p6 { background: var(--gray-light); color: var(--gray); }
+  .problem-num.p7 { background: var(--coral-light); color: var(--coral); }
+  .problem-num.p8 { background: var(--amber-light); color: var(--amber); }
+  .problem-title { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .problem-text { font-size: 13px; color: var(--text-sec); line-height: 1.6; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 32px 24px; font-size: 12px; color: var(--text-hint); border-top: 0.5px solid var(--border); background: #fff; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .section { padding: 32px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Аналитика рынка</div>
+  <h1>Платформы международного рекрутинга студентов</h1>
+  <p>Сравнительный анализ Adventus.io, Edvoy, StudentOps360 и MSM Unify — направления, университеты, типы заведений и проблемы рекрутеров</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#platforms" class="active">Платформы</a>
+    <a href="#flow">Направления</a>
+    <a href="#institutions">Типы заведений</a>
+    <a href="#overlap">Пересечение</a>
+    <a href="#problems">Проблемы</a>
+  </div>
+</nav>
+
+<!-- PLATFORMS OVERVIEW -->
+<div id="platforms" style="background: #fff;">
+  <div class="section">
+    <div class="section-title">Обзор платформ</div>
+    <div class="section-sub">Ключевые показатели и характеристики каждой платформы</div>
+    <div class="platforms-grid">
+
+      <div class="platform-card">
+        <div class="p-logo">
+          <div class="p-icon blue">A</div>
+          <div><div class="p-name">Adventus.io</div><div class="p-type">SaaS маркетплейс · Австралия</div></div>
+        </div>
+        <div class="p-stat"><span class="p-stat-label">Учебных заведений</span><span class="p-stat-value">1 600+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Рекрутеров-партнёров</span><span class="p-stat-value">8 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Программ</span><span class="p-stat-value">80 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Комиссия агентам</span><span class="p-stat-value">100% (SaaS-подписка)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Основан</span><span class="p-stat-value">2018 (запуск 2020)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Финансирование</span><span class="p-stat-value">AUD $22 млн (Series B)</span></div>
+      </div>
+
+      <div class="platform-card">
+        <div class="p-logo">
+          <div class="p-icon teal">E</div>
+          <div><div class="p-name">Edvoy / Edge</div><div class="p-type">B2B+B2C платформа · Великобритания</div></div>
+        </div>
+        <div class="p-stat"><span class="p-stat-label">Учебных заведений</span><span class="p-stat-value">750+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Курсов</span><span class="p-stat-value">75 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Направлений</span><span class="p-stat-value">15+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Опыт</span><span class="p-stat-value">18+ лет (IEC Abroad)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Студентов помогли</span><span class="p-stat-value">100 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Офисы</span><span class="p-stat-value">UK, Индия, Таиланд, Пакистан, США, СА</span></div>
+      </div>
+
+      <div class="platform-card">
+        <div class="p-logo">
+          <div class="p-icon coral">S</div>
+          <div><div class="p-name">StudentOps360</div><div class="p-type">Leverage Edu · Индия</div></div>
+        </div>
+        <div class="p-stat"><span class="p-stat-label">Стран-источников</span><span class="p-stat-value">16</span></div>
+        <div class="p-stat"><span class="p-stat-label">Стран-назначений</span><span class="p-stat-value">11</span></div>
+        <div class="p-stat"><span class="p-stat-label">Размещений в год</span><span class="p-stat-value">10 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Партнёров-университетов</span><span class="p-stat-value">850+ (UK, US, CA)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Основан</span><span class="p-stat-value">2017 (Leverage Edu)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Гарантия «1-1-1»</span><span class="p-stat-value">Подача / решение / выплата</span></div>
+      </div>
+
+      <div class="platform-card">
+        <div class="p-logo">
+          <div class="p-icon purple">M</div>
+          <div><div class="p-name">MSM Unify</div><div class="p-type">Laul Global · Канада/Глобально</div></div>
+        </div>
+        <div class="p-stat"><span class="p-stat-label">Кампусов</span><span class="p-stat-value">1 500+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Программ</span><span class="p-stat-value">50 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Стран присутствия</span><span class="p-stat-value">21+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Студентов</span><span class="p-stat-value">190 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Сетевых партнёров</span><span class="p-stat-value">5 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Основан</span><span class="p-stat-value">2013</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FLOW: FROM → TO -->
+<div id="flow" class="flow-section">
+  <div class="section">
+    <div class="section-title">Откуда и куда: потоки студентов</div>
+    <div class="section-sub">Страны происхождения студентов и принимающие страны по каждой платформе</div>
+    <div class="flow-grid">
+
+      <div class="flow-card">
+        <div class="flow-header blue">Adventus.io</div>
+        <div class="flow-body">
+          <div class="flow-label">Откуда (источники)</div>
+          <div class="tag-wrap">
+            <span class="tag from">Индия</span><span class="tag from">Бангладеш</span><span class="tag from">Непал</span><span class="tag from">Шри-Ланка</span><span class="tag from">Индонезия</span><span class="tag from">Вьетнам</span><span class="tag from">Таиланд</span><span class="tag from">Камбоджа</span><span class="tag from">Малайзия</span><span class="tag from">ОАЭ</span><span class="tag from">Саудовская Аравия</span><span class="tag from">Бразилия</span><span class="tag from">Мексика</span><span class="tag from">Колумбия</span>
+          </div>
+          <div class="flow-label">Куда (назначения)</div>
+          <div class="tag-wrap">
+            <span class="tag to-blue">Великобритания ★</span><span class="tag to-blue">Канада</span><span class="tag to-blue">США</span><span class="tag to-blue">Австралия</span><span class="tag to-blue">Ирландия</span><span class="tag to-blue">Новая Зеландия</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-header teal">Edvoy / Edge</div>
+        <div class="flow-body">
+          <div class="flow-label">Откуда (источники)</div>
+          <div class="tag-wrap">
+            <span class="tag from">Индия</span><span class="tag from">Пакистан</span><span class="tag from">Бангладеш</span><span class="tag from">Шри-Ланка</span><span class="tag from">Таиланд</span><span class="tag from">Саудовская Аравия</span><span class="tag from">США</span>
+          </div>
+          <div class="flow-label">Куда (назначения)</div>
+          <div class="tag-wrap">
+            <span class="tag to-teal">Великобритания ★</span><span class="tag to-teal">США</span><span class="tag to-teal">Канада</span><span class="tag to-teal">Австралия</span><span class="tag to-teal">Ирландия</span><span class="tag to-teal">Германия</span><span class="tag to-teal">Нидерланды</span><span class="tag to-teal">Франция</span><span class="tag to-teal">Новая Зеландия</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-header coral">StudentOps360 (Leverage)</div>
+        <div class="flow-body">
+          <div class="flow-label">Откуда (источники)</div>
+          <div class="tag-wrap">
+            <span class="tag from">Индия ★ 58%</span><span class="tag from">Нигерия</span><span class="tag from">Турция</span><span class="tag from">Вьетнам</span><span class="tag from">Малайзия</span><span class="tag from">Египет</span><span class="tag from">Саудовская Аравия</span><span class="tag from">+16 стран</span>
+          </div>
+          <div class="flow-label">Куда (назначения)</div>
+          <div class="tag-wrap">
+            <span class="tag to-coral">Великобритания ★ 52%</span><span class="tag to-coral">Германия 22%</span><span class="tag to-coral">Италия</span><span class="tag to-coral">Канада</span><span class="tag to-coral">США &lt;5%</span><span class="tag to-coral">+11 стран</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-header purple">MSM Unify</div>
+        <div class="flow-body">
+          <div class="flow-label">Откуда (источники — 30+ стран)</div>
+          <div class="tag-wrap">
+            <span class="tag from">Индия</span><span class="tag from">Нигерия</span><span class="tag from">Непал</span><span class="tag from">Бангладеш</span><span class="tag from">Пакистан</span><span class="tag from">Гана</span><span class="tag from">Кения</span><span class="tag from">Руанда</span><span class="tag from">Сенегал</span><span class="tag from">Марокко</span><span class="tag from">Филиппины</span><span class="tag from">Бразилия</span><span class="tag from">Колумбия</span><span class="tag from">Мексика</span><span class="tag from">Турция</span>
+          </div>
+          <div class="flow-label">Куда (назначения)</div>
+          <div class="tag-wrap">
+            <span class="tag to-purple">Канада ★</span><span class="tag to-purple">Великобритания</span><span class="tag to-purple">США</span><span class="tag to-purple">Австралия</span><span class="tag to-purple">Новая Зеландия</span><span class="tag to-purple">Германия</span><span class="tag to-purple">Франция</span><span class="tag to-purple">Россия</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- INSTITUTIONS TABLE -->
+<div id="institutions" class="inst-section">
+  <div class="section">
+    <div class="section-title">Типы учебных заведений</div>
+    <div class="section-sub">Какие категории учебных заведений представлены на каждой платформе</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Тип заведения</th>
+            <th>Adventus.io</th>
+            <th>Edvoy</th>
+            <th>StudentOps360</th>
+            <th>MSM Unify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Университеты (бакалавриат / магистратура)</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Колледжи (community / polytechnic)</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Pathway-программы / Foundation</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Языковые школы / EAP</td>
+            <td><span class="check maybe">~</span></td>
+            <td><span class="check maybe">~</span></td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Профессиональное образование (VET/TVET)</td>
+            <td><span class="check maybe">~</span></td>
+            <td><span class="check maybe">~</span></td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check maybe">~</span></td>
+          </tr>
+          <tr>
+            <td>Медицинские программы (MBBS)</td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check maybe">~</span></td>
+          </tr>
+          <tr>
+            <td>MBA / бизнес-школы</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Онлайн-степени / дистанционно</td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check no">—</span></td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top: 12px; font-size: 12px; color: var(--text-hint);">
+      <span class="check yes" style="font-size:9px;">✓</span> Активно представлено &nbsp;
+      <span class="check maybe" style="font-size:9px;">~</span> Ограниченно / отдельные партнёры &nbsp;
+      <span class="check no" style="font-size:9px;">—</span> Не представлено
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- OVERLAP -->
+<div id="overlap" class="overlap-section">
+  <div class="section">
+    <div class="section-title">Пересечение университетов между платформами</div>
+    <div class="section-sub">Насколько совпадают базы учебных заведений на разных платформах</div>
+
+    <div class="overlap-grid">
+      <div class="overlap-card">
+        <div class="overlap-title" style="color: var(--blue);">Британские университеты (post-92)</div>
+        <div class="overlap-item">London Metropolitan University</div>
+        <div class="overlap-item">University of East London</div>
+        <div class="overlap-item">Birmingham City University</div>
+        <div class="overlap-item">Cardiff Metropolitan University</div>
+        <div class="overlap-item">Coventry University</div>
+        <div class="overlap-item">University of Portsmouth</div>
+        <div class="overlap-item">Aston University</div>
+        <div style="font-size:11px; color: var(--text-hint); padding-top:8px;">Присутствуют на всех 4 платформах одновременно</div>
+      </div>
+      <div class="overlap-card">
+        <div class="overlap-title" style="color: var(--teal);">Канадские колледжи</div>
+        <div class="overlap-item">Humber College</div>
+        <div class="overlap-item">Northern Lights College</div>
+        <div class="overlap-item">Eton College Canada</div>
+        <div class="overlap-item">20+ публичных DLI-колледжей</div>
+        <div style="font-size:11px; color: var(--text-hint); padding-top:8px;">MSM Unify и Adventus.io — особенно сильны в Канаде</div>
+      </div>
+      <div class="overlap-card">
+        <div class="overlap-title" style="color: var(--coral);">Только на отдельных платформах</div>
+        <div class="overlap-item">Russell Group (Оксфорд, LSE) — нигде</div>
+        <div class="overlap-item">Медицинские (MBBS) — Leverage/MSM</div>
+        <div class="overlap-item">Немецкие университеты — Edvoy, Leverage</div>
+        <div class="overlap-item">Итальянские вузы — Leverage Edu</div>
+        <div style="font-size:11px; color: var(--text-hint); padding-top:8px;">Топ-1 вузы набирают студентов напрямую</div>
+      </div>
+      <div class="overlap-card">
+        <div class="overlap-title" style="color: var(--purple);">Уровень пересечения</div>
+        <div style="margin-top: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--border);">
+            <span style="color: var(--text-sec);">Adventus ↔ Edvoy</span>
+            <span style="font-weight: 600; color: var(--teal);">Высокое</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--border);">
+            <span style="color: var(--text-sec);">Adventus ↔ MSM Unify</span>
+            <span style="font-weight: 600; color: var(--teal);">Высокое</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--border);">
+            <span style="color: var(--text-sec);">Edvoy ↔ StudentOps360</span>
+            <span style="font-weight: 600; color: var(--amber);">Среднее</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0;">
+            <span style="color: var(--text-sec);">MSM ↔ StudentOps360</span>
+            <span style="font-weight: 600; color: var(--amber);">Среднее</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overlap-note">
+      <strong>Ключевой вывод:</strong> Крупные британские университеты второго эшелона и канадские публичные колледжи присутствуют на всех платформах одновременно — это индустриальный стандарт. Платформы конкурируют за один и тот же пул «mid-tier» вузов UK, Канады и Австралии. Топовые вузы (Russell Group, Ivy League) практически отсутствуют на агрегаторах — они работают с агентами напрямую.
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROBLEMS -->
+<div id="problems" class="problems-section">
+  <div class="section">
+    <div class="section-title">Проблемы рекрутеров на платформах</div>
+    <div class="section-sub">С какими трудностями сталкиваются агенты при работе с агрегаторами международного образования</div>
+    <div class="problems-grid">
+
+      <div class="problem-card">
+        <div class="problem-num p1">1</div>
+        <div class="problem-title">Фиктивные заявки (Dummy Applications)</div>
+        <div class="problem-text">Агенты создают заявки на студентов, которые реально не готовы к поступлению. Платформы вынуждены внедрять многоуровневую верификацию (email, OTP), но проблема остаётся системной и снижает доверие университетов.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p2">2</div>
+        <div class="problem-title">Задержки выплаты комиссий</div>
+        <div class="problem-text">Классическая боль отрасли — агенты ждут выплат месяцами. Именно из-за этого Leverage Edu ввела гарантию «1-1-1»: подача за 1 день, решение за 1 неделю, выплата за 1 месяц. Некоторые платформы удерживают часть комиссии в пользу себя.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p3">3</div>
+        <div class="problem-title">Неполные или некачественные документы</div>
+        <div class="problem-text">До 30% заявок, поступающих на платформы, не готовы к подаче — не хватает документов или не выполнены требования. Это приводит к отказам, задержкам и ухудшению репутации агента.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p4">4</div>
+        <div class="problem-title">Разрозненность систем и ручной ввод данных</div>
+        <div class="problem-text">Платформы часто не интегрируются с внутренними системами университетов в режиме реального времени. Агентам приходится дублировать ввод данных в нескольких системах, что создаёт узкие места и ошибки.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p5">5</div>
+        <div class="problem-title">Ограниченный доступ к университетам</div>
+        <div class="problem-text">Традиционно агент имеет прямые соглашения лишь с 30 вузами в среднем. Платформы решают это, но создают новую зависимость — агент работает через посредника, теряя прямой контакт с университетом.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p6">6</div>
+        <div class="problem-title">Недоверие университетов к агрегаторам</div>
+        <div class="problem-text">Учебные заведения опасаются перегрузки заявками при низком коэффициенте зачисления. Страх получить тысячи неподходящих кандидатов сдерживает партнёрство с платформами, особенно у небольших вузов.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p7">7</div>
+        <div class="problem-title">Конфликт интересов в комиссионной модели</div>
+        <div class="problem-text">Многие агрегаторы удерживают часть комиссии рекрутера, создавая предвзятость в рекомендациях. Агент может направлять студентов не в лучший вуз, а в тот, который даёт большую комиссию через платформу.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num p8">8</div>
+        <div class="problem-title">Качество поддержки и доступность советников</div>
+        <div class="problem-text">Студенты и агенты жалуются на трудности с выходом на консультантов — встречи переносятся, специалисты не появляются. Особенно остро это стоит у платформ с большим объёмом клиентов и ограниченным персоналом.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  Данные собраны из открытых источников: сайты платформ, PIE News, ICEF Monitor, TechCrunch · 2025–2026
+</footer>
+
+<script>
+  const links = document.querySelectorAll('.nav a');
+  const sections = ['platforms','flow','institutions','overlap','problems'];
+  window.addEventListener('scroll', () => {
+    let cur = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+  links.forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
